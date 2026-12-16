@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagesbild – Anmeldung</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+  code, pre { background: #8883; padding: .6rem; border-radius: 6px; display: block; word-break: break-all; white-space: pre-wrap; }
+  button { padding: .5rem 1rem; margin-top: .6rem; font-size: 1rem; cursor: pointer; }
+  .fehler { color: #c0392b; }
+</style>
+</head>
+<body>
+<h1>Tagesbild – Anmeldung</h1>
+<div id="inhalt"><p>Diese Seite wird von TikTok nach der Anmeldung aufgerufen.</p></div>
+<script>
+(function () {
+  var p = new URLSearchParams(window.location.search);
+  var box = document.getElementById("inhalt");
+  var code = p.get("code");
+  var fehler = p.get("error");
+  box.textContent = "";
+  function absatz(text, klasse) {
+    var e = document.createElement("p");
+    e.textContent = text;
+    if (klasse) e.className = klasse;
+    box.appendChild(e);
+  }
+  if (fehler) {
+    absatz("TikTok meldet einen Fehler: " + fehler + " " + (p.get("error_description") || ""), "fehler");
+  } else if (code) {
+    absatz("Anmeldecode (kopiere ihn in das Programm tiktok_login.py):");
+    var c = document.createElement("code");
+    c.id = "code";
+    c.textContent = code;
+    box.appendChild(c);
+    var b = document.createElement("button");
+    b.textContent = "Code kopieren";
+    b.onclick = function () {
+      navigator.clipboard.writeText(code).then(function () { b.textContent = "Kopiert"; });
+    };
+    box.appendChild(b);
+  } else {
+    absatz("Diese Seite wird von TikTok nach der Anmeldung aufgerufen. Es ist noch kein Anmeldecode vorhanden.");
+  }
+})();
+</script>
+</body>
+</html>
